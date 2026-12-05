@@ -2,15 +2,15 @@
 
 ## Summary
 
-<!-- What does this PR change and why? Link PRD.md section: e.g. PRD.md:430, PRD.md:899 -->
+<!-- What does this PR change and why? -->
 
 Fixes # <!-- issue number -->
 
 ## Repo & Scope
 
 - [ ] `stellariq-app` (web / api / sdk)
-- [ ] `stellariq-data` (indexer / price-engine / analytics / routing / internal-api)
-- [ ] `stellariq-contract` (soroban contracts / deploy tooling)
+- [ ] `stellariq-data` (indexer / database / scripts)
+- [ ] `stellariq-contract` (donations contract / deploy tooling)
 - [ ] `stellariq-infra` (terraform / k8s / docker / monitoring / ci)
 - [ ] `.github` (org docs / health files)
 - [ ] Cross-repo (list dependent PRs)
@@ -43,10 +43,9 @@ pnpm install && pnpm lint && pnpm typecheck && pnpm test
 
 ## Docs & Contracts
 
-- [ ] PRD section referenced above
 - [ ] `docs/` or README updated if API, pipeline or deployment changed
 - [ ] `openapi.json` regenerated (`stellariq-app`) if API changed
-- [ ] `DexAdapter` contract preserved (`stellariq-data`) - `PRD.md:899`
+- [ ] Contract error numbers and event fields unchanged, or documented in `docs/events.md` (`stellariq-contract`)
 
 ## Security
 

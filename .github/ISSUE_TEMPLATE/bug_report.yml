@@ -20,7 +20,7 @@ body:
     id: expected
     attributes:
       label: "Expected Behavior"
-      description: "Reference PRD.md section if this contradicts spec (e.g. PRD.md:430)."
+      description: "What did you expect to happen instead?"
     validations:
       required: true
   - type: textarea
