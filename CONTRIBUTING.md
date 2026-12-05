@@ -1,35 +1,35 @@
 # Contributing to StellarIQ
 
-Thanks for contributing - every PR makes the intelligence layer sharper.
+Thanks for helping make charity donations on Stellar transparent.
 
 ## Where to contribute
 
 | Area | Repo | Issues |
 |------|------|--------|
-| Dashboard, API, SDK | `StellarIQLabs/stellariq-app` | `label: app` |
-| Indexer, adapters, pricing, routing | `StellarIQLabs/stellariq-data` | `label: data` |
-| Soroban contracts | `StellarIQLabs/stellariq-contract` | `label: contract` |
+| Web app, API, SDK | `StellarIQLabs/stellariq-app` | `label: app` |
+| Donation event indexer | `StellarIQLabs/stellariq-data` | `label: data` |
+| Donations contract | `StellarIQLabs/stellariq-contract` | `label: contract` |
 | Infra, K8s, CI/CD, monitoring | `StellarIQLabs/stellariq-infra` | `label: infra` |
 | Org-wide docs & health files | `StellarIQLabs/.github` (this repo) | `label: docs` |
 
-Read `PRD.md` first - product behavior is defined there, not in issues.
+Each issue describes the change it wants. Comment on it to get assigned before you start, and ask there if anything is unclear.
 
 ## Development setup
 
 See `docs/DEVELOPMENT_GUIDE.md` for per-repo quickstart. Summary:
 
 ```bash
-# data (intelligence)
-git clone https://github.com/StellarIQLabs/stellariq-data && cd stellariq-data
-cp .env.example .env && npm install && docker compose up -d postgres redis
-
-# contracts (standalone)
+# contract
 git clone https://github.com/StellarIQLabs/stellariq-contract && cd stellariq-contract
-cargo test && stellar contract build --manifest-path Cargo.toml
+cargo test && stellar contract build
 
 # app
 git clone https://github.com/StellarIQLabs/stellariq-app && cd stellariq-app
-pnpm install && cp .env.example .env && pnpm dev:api && pnpm dev:web
+pnpm install && pnpm dev:api   # second terminal: pnpm dev:web
+
+# data
+git clone https://github.com/StellarIQLabs/stellariq-data && cd stellariq-data
+cp .env.example .env && npm install && npm test
 
 # infra local parity
 git clone https://github.com/StellarIQLabs/stellariq-infra && cd stellariq-infra
@@ -42,10 +42,10 @@ Prereqs: Node `>=20`, pnpm `9.15.9` (app) / npm `>=10` (data), Docker, Terraform
 
 * Branch from `main`: `feat/<scope>-<short>` / `fix/<scope>-<short>` / `docs/<short>` / `chore/<short>`.
 * Commits: Conventional Commits. Examples:
-  * `feat(app): add market detail OHLCV chart`
-  * `feat(data): implement phoenix adapter parseSwap`
-  * `feat(infra): add price-engine HPA`
-  * `docs: update data pipeline diagram`
+  * `feat(web): show the token symbol on the donate form`
+  * `feat(donations): emit goal_reached when a campaign meets its goal`
+  * `test(indexer): cover receipts replayed after a restart`
+  * `docs: document the donation event layout`
   * `fix(api): handle 429 retry-after header`
 * One logical change per commit. No backdated timestamps - history must be verifiable.
 
@@ -53,7 +53,7 @@ Prereqs: Node `>=20`, pnpm `9.15.9` (app) / npm `>=10` (data), Docker, Terraform
 
 1.  Open against `main` of the target repo.
 2.  Fill the PR template (`.github/pull_request_template.md`).
-3.  Link the issue (`Fixes #123`) and the PRD section (`PRD.md:430`).
+3.  Link the issue (`Fixes #123`).
 4.  Ensure CI is green:
     * `lint` + `typecheck` + `test` + `build`
     * infra: `terraform fmt/validate`, `k8s` dry-run where applicable
@@ -64,7 +64,7 @@ Prereqs: Node `>=20`, pnpm `9.15.9` (app) / npm `>=10` (data), Docker, Terraform
 * [ ] Tests added or updated
 * [ ] Docs updated if API or architecture changed
 * [ ] No secrets committed (`.env` files are gitignored)
-* [ ] For adapter changes: `DexAdapter` contract preserved `PRD.md:899`
+* [ ] For contract changes: `DonationError` numbers and event fields unchanged, or the change is documented in `docs/events.md`
 * [ ] For API changes: OpenAPI `openapi.json` regenerated
 
 ## Code style
@@ -74,19 +74,9 @@ Prereqs: Node `>=20`, pnpm `9.15.9` (app) / npm `>=10` (data), Docker, Terraform
 * Pre-commit: Husky runs `lint-staged` automatically.
 * Never commit `.env`, `*.pem`, or Terraform state.
 
-## Adding a protocol adapter
-
-This is the intended extension point `PRD.md:133`:
-
-```
-Create adapter -> Implement DexAdapter (getPools, getPool, parseSwap, getQuote) -> Register -> Start indexing
-```
-
-Place it in `stellariq-data/packages/protocols/<name>/`, add tests, and wire it in the registry - no core rewrite required. Include a test event fixture.
-
 ## Reporting issues
 
-Use the issue templates in `.github/ISSUE_TEMPLATE/` (bug report, feature request, adapter request). Include repo, version, repro steps, and expected vs actual behavior.
+Use the issue templates in `.github/ISSUE_TEMPLATE/` (bug report, feature request). Include repo, version, repro steps, and expected vs actual behavior.
 
 ## Code of Conduct
 

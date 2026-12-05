@@ -48,24 +48,31 @@ Include:
 
 ## Scope & Threat Model
 
-StellarIQ is **non-custodial** `PRD.md:129` - it never holds private keys. The security boundary is:
+StellarIQ Give is **non-custodial**: it never holds private keys, and the
+donations contract never holds donated funds. The security boundary is:
 
 ```
-  Wallet (private keys)  --->  StellarIQ API (unsigned XDR, quotes, analytics)
-        | signer                     | no key material, only builders
-        v                            v
-     Stellar Network <--- signed Tx submitted by user/wallet directly
+  Donor wallet (private keys) ---> web app builds an unsigned donate tx
+        | signs                       | no key material
+        v                             v
+  Stellar Network <--- signed tx submitted from the donor's browser
+        |
+        v
+  donations contract: transfer donor -> beneficiary, store receipt
 ```
 
 What we treat as high severity:
 
 * Private key exfiltration or signing bypass
-* Unsigned-transaction tampering that swaps route/amount undetected
+* Tampering with the unsigned donate transaction (amount, campaign, beneficiary) without the donor noticing
+* Anything that moves donated funds anywhere but the campaign beneficiary
+* Wrong campaign totals, donor counts or receipts that the app presents as real
 * Auth bypass, rate-limit bypass, secret leakage from `terraform/` or `kubernetes/secrets/`
-* Injection via `DexAdapter` or indexer that corrupts prices/liquidity
+* Indexer input that corrupts stored donations or campaign totals
 * Remote code execution in any Docker image
 
-See `docs/SECURITY_MODEL.md` for the full model, dependency scanning, and secret-rotation policy.
+Known open risks in the contract are listed in
+[`stellariq-contract/docs/security-review.md`](https://github.com/StellarIQLabs/stellariq-contract/blob/main/docs/security-review.md).
 
 ## Security Hardening In-Repo
 

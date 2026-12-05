@@ -17,7 +17,6 @@ No middleman holds the funds, and anyone can check where they went.
 - **API docs (Swagger):** https://stellariq-api-p1hz.onrender.com/docs
 - **Campaigns API:** https://stellariq-api-p1hz.onrender.com/v1/campaigns
 - **Donations contract:** [`CBCHKIDR...F2KX`](https://stellar.expert/explorer/testnet/contract/CBCHKIDRFJ4KO2DGJEP75NJPYN65YVD6QOVVHC5IU7PRTHGHW75OF2KX)
-- **Swap router contract:** [`CC277AA6...VHSP`](https://stellar.expert/explorer/testnet/contract/CC277AA6E6WZIQRA4N45TQ3O6VV5MUSDMRZCNHO43QENMYXV6E5OVHSP)
 
 ### How it works
 
@@ -27,20 +26,19 @@ No middleman holds the funds, and anyone can check where they went.
         v
   donations contract  --->  token moves donor -> charity wallet
         |                    receipt stored + donation_made event
-        v
-  StellarIQ API  --->  web app shows progress, donors and receipts
-        ^
-  stellariq-data indexes events and prices; router converts other assets
+        |
+        +--> API reads campaigns and receipts --> web app
+        +--> indexer stores events in Postgres for history and stats
 ```
 
 ### Repos
 
 | Repo | Role |
 |------|------|
+| [`stellariq-contract`](https://github.com/StellarIQLabs/stellariq-contract) | Soroban donations contract, deploy and verify scripts, security review |
 | [`stellariq-app`](https://github.com/StellarIQLabs/stellariq-app) | Web app, API, SDK and design system |
-| [`stellariq-contract`](https://github.com/StellarIQLabs/stellariq-contract) | Soroban contracts: donations and the swap router |
-| [`stellariq-data`](https://github.com/StellarIQLabs/stellariq-data) | Indexer, price feeds and analytics used to value and convert donations |
-| [`stellariq-infra`](https://github.com/StellarIQLabs/stellariq-infra) | Terraform, Docker, Kubernetes, monitoring and deploy scripts |
+| [`stellariq-data`](https://github.com/StellarIQLabs/stellariq-data) | Indexer that stores donation events in Postgres |
+| [`stellariq-infra`](https://github.com/StellarIQLabs/stellariq-infra) | Docker, Terraform and Kubernetes configuration |
 | [`.github`](https://github.com/StellarIQLabs/.github) | Org health files and shared docs |
 
 ### Contributing

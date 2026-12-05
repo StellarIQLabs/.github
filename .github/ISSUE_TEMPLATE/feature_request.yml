@@ -1,5 +1,5 @@
 name: "Feature Request"
-description: "Propose a new capability (dashboard, API, adapter, infra)."
+description: "Propose a new capability (web app, API, contract, indexer, infra)."
 labels: ["enhancement"]
 body:
   - type: dropdown
@@ -13,7 +13,7 @@ body:
     id: problem
     attributes:
       label: "Problem"
-      description: "What user problem does this solve? Reference PRD.md section if applicable."
+      description: "What donor, charity or developer problem does this solve?"
       placeholder: "As a wallet developer I need ... because ..."
     validations:
       required: true
@@ -21,7 +21,7 @@ body:
     id: proposal
     attributes:
       label: "Proposal"
-      description: "API sketch, UI mock, or adapter interface."
+      description: "API sketch, UI mock, or contract interface."
     validations:
       required: true
   - type: textarea
